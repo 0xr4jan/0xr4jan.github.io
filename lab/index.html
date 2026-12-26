@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050706">
+<meta name="description" content="ASCII torus, Mandelbrot zoom, block miner, Caesar cracker.">
+<title>lab | 0xr4jan</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
+<script src="/assets/backdrop.js" defer></script>
+<script src="/assets/lab.js" defer></script>
+</head>
+<body data-page="lab">
+<a class="skip" href="#top">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="id" href="/"><span data-handle>0xr4jan</span><b id="uid">$</b></a>
+  <nav aria-label="Pages"><a href="/lab/" aria-current="page">lab</a><a href="/path/">path</a><a href="/places/">places</a><a href="/terminal/">terminal</a></nav>
+  <button id="root" type="button" aria-pressed="false">go root</button>
+</header>
+<main id="top">
+  <section>
+    <h1 class="t">~/lab</h1>
+    <div class="lab">
+      <article class="win">
+        <div class="cap"><h2>torus.js</h2><span>drag to rotate</span></div>
+        <div class="in"><canvas id="torus" role="img" aria-label="Rotating 3D torus made of text"></canvas></div>
+      </article>
+      <article class="win">
+        <div class="cap"><h2>mandelbrot.js</h2><span>z = z&sup2; + c</span></div>
+        <div class="in"><canvas id="fractal" role="img" aria-label="Zoom into the Mandelbrot set made of text"></canvas></div>
+      </article>
+      <article class="win">
+        <div class="cap"><h2>miner.js</h2><span>SHA-256</span></div>
+        <div class="in">
+          <p>Finds a nonce where SHA-256(data + nonce) starts with <code>000</code>.</p>
+          <label for="blk">Data</label>
+          <div class="row"><input id="blk" value="block 1: rajan was here" maxlength="80" autocomplete="off" spellcheck="false"><button id="mine" type="button">mine</button></div>
+          <pre id="mineout" aria-live="polite">nonce  -
+hash   -</pre>
+        </div>
+      </article>
+      <article class="win">
+        <div class="cap"><h2>caesar.js</h2><span>letter frequency</span></div>
+        <div class="in">
+          <p>Finds the shift of a Caesar cipher without the key.</p>
+          <label for="cph">Ciphertext</label>
+          <div class="row"><input id="cph" value="wkh txlhwhu brx ehfrph wkh pruh brx fdq khdu" maxlength="120" autocomplete="off" spellcheck="false"><button id="crack" type="button">crack</button></div>
+          <pre id="crackout" aria-live="polite">key    -
+plain  -</pre>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+<footer><b>~/lab</b><span>Rajan Kumar</span><a data-gh href="https://github.com/0xr4jan" rel="noopener">GitHub</a><span id="clock"></span></footer>
+<noscript><p class="nojs">Needs JavaScript.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050706">
+<meta name="description" content="What I am learning, in order.">
+<title>path | 0xr4jan</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/photos.js" defer></script>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/backdrop.js" defer></script>
+<script src="/assets/path.js" defer></script>
+</head>
+<body data-page="path">
+<a class="skip" href="#top">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="id" href="/"><span data-handle>0xr4jan</span><b id="uid">$</b></a>
+  <nav aria-label="Pages"><a href="/lab/">lab</a><a href="/path/" aria-current="page">path</a><a href="/places/">places</a><a href="/terminal/">terminal</a></nav>
+  <button id="root" type="button" aria-pressed="false">go root</button>
+</header>
+<main id="top">
+  <section>
+    <h1 class="t">~/path</h1>
+    <div class="ide">
+      <div class="win">
+        <div class="cap"><span>tasks</span><span>6 total, 2 running</span></div>
+        <ol class="steps">
+          <li><button type="button" aria-pressed="false"><b>Math</b><i>running</i><span>number theory, probability, cryptography</span><em class="busy" aria-hidden="true">| [###.............]</em></button></li>
+          <li><button type="button" aria-pressed="false"><b>Deep tech, web3</b><i>running</i><span>hashing, blockchains, smart contracts</span><em class="busy" aria-hidden="true">| [###.............]</em></button></li>
+          <li><button type="button" aria-pressed="false"><b>Linux, Python, networking</b><i>queued</i><span>shell, scripting, TCP/IP</span></button></li>
+          <li><button type="button" aria-pressed="false"><b>CTFs</b><i>queued</i><span>picoCTF, TryHackMe</span></button></li>
+          <li><button type="button" aria-pressed="false"><b>Web and system security</b><i>later</i><span>OWASP Top 10, privilege escalation</span></button></li>
+          <li><button type="button" aria-pressed="false" class="goal"><b>Offensive security</b><i>goal</i><span>testing systems with permission</span></button></li>
+        </ol>
+      </div>
+      <div class="win ed">
+        <div class="cap"><span id="file">gcd.py</span><span>vim</span></div>
+        <div class="src"><pre id="gutter" aria-hidden="true"></pre><pre><code id="code"></code><i class="caret"></i></pre></div>
+        <pre id="result"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><b>~/path</b><span>Rajan Kumar</span><a data-gh href="https://github.com/0xr4jan" rel="noopener">GitHub</a><span id="clock"></span></footer>
+<noscript><p class="nojs">Needs JavaScript.</p></noscript>
+</body>
+</html>

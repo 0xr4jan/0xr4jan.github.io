@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050706">
+<meta name="description" content="Shell with 3 hidden flags.">
+<title>terminal | 0xr4jan</title>
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/clip.js" defer></script>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/backdrop.js" defer></script>
+<script src="/assets/terminal.js" defer></script>
+</head>
+<body data-page="terminal">
+<a class="skip" href="#top">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="id" href="/"><span data-handle>0xr4jan</span><b id="uid">$</b></a>
+  <nav aria-label="Pages"><a href="/lab/">lab</a><a href="/path/">path</a><a href="/places/">places</a><a href="/terminal/" aria-current="page">terminal</a></nav>
+  <button id="root" type="button" aria-pressed="false">go root</button>
+</header>
+<main id="top">
+  <h1 class="sr">Terminal</h1>
+  <div class="win" id="shell">
+    <div class="cap"><span>bash</span><span>3 flags hidden</span></div>
+    <div class="term">
+    <div id="out" role="log" aria-live="polite" tabindex="0" aria-label="Terminal output"></div>
+    <div class="keys"><button class="cmd" type="button" data-run="help">help</button><button class="cmd" type="button" data-run="ctf">ctf</button><button class="cmd" type="button" data-run="ls">ls</button><button class="cmd" type="button" data-run="matrix">matrix</button></div>
+    <form id="form"><label for="in" id="ps1">guest@0xr4jan:~$</label><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></form>
+    </div>
+  </div>
+</main>
+<footer><b>~/terminal</b><span>Rajan Kumar</span><a data-gh href="https://github.com/0xr4jan" rel="noopener">GitHub</a><span id="clock"></span></footer>
+<noscript><p class="nojs">Needs JavaScript.</p></noscript>
+</body>
+</html>
