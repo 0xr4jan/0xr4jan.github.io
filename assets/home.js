@@ -117,7 +117,7 @@
     const iv = setInterval(() => {
       if (i < lines.length) log.textContent += lines[i++] + "\n";
       else end();
-    }, 210);
+    }, 95);
     boot.addEventListener("click", end);
     addEventListener("keydown", end);
   }

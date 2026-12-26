@@ -5,7 +5,7 @@ const GITHUB = "https://github.com/0xr4jan";
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const DATA = window.ASCII_DATA;
+const DATA = (window.ASCII_DATA ||= {});
 const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
 const LUT = new Uint8Array(128);
 [...B64].forEach((c, i) => (LUT[c.charCodeAt(0)] = i));

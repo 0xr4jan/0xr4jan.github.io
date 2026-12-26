@@ -1,11 +1,13 @@
 "use strict";
 // Home page portrait: one short clip and three photos stored as brightness grids.
 // The scene and the character set change together every few seconds.
-const { c: W, r: H, f: clip } = window.ASCII_DATA.face;
+const W = 120;
+const H = 58;
 const STEP = 5000;
 const HOLD = 20000;
 
-const scenes = [sampler({ clip }), ...window.ASCII_DATA.photos.map(sampler)];
+// the clip is the biggest file, so the photos start and it joins once it has loaded
+const scenes = DATA.photos.map(sampler);
 const modes = Object.keys(SETS);
 const saved = store.get("mode");
 const portrait = new Grid($("#face"), W, H);
@@ -120,3 +122,12 @@ portrait.canvas.addEventListener("click", () => {
 startWipe();
 markMode();
 every(calm ? 400 : 67, portrait, drawPortrait);
+
+addEventListener("DOMContentLoaded", () => {
+  if (!DATA.face) return;
+  scenes.unshift(sampler({ clip: DATA.face.f }));
+  // still in the first moment: open with the clip, otherwise carry on with the photo
+  if (tick < 12 && !prev) return;
+  current.scene++;
+  if (prev) prev.scene++;
+});
