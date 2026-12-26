@@ -74,7 +74,7 @@
 // Mandelbrot
 {
   const C = 84,
-    R = 34,
+    R = 40,
     grid = new Grid($("#fractal"), C, R);
   let k = 0;
   every(66, grid, () => {

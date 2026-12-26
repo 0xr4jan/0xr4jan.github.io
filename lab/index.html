@@ -7,11 +7,11 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#050706">
-<meta name="description" content="ASCII torus, Mandelbrot zoom, block miner, Caesar cracker.">
+<meta name="description" content="12 small experiments in math, algorithms, crypto and web3.">
 <title>lab | 0xr4jan</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="lab | 0xr4jan">
-<meta property="og:description" content="ASCII torus, Mandelbrot zoom, block miner, Caesar cracker.">
+<meta property="og:description" content="12 small experiments in math, algorithms, crypto and web3.">
 <meta property="og:url" content="https://0xr4jan.github.io/lab/">
 <meta property="og:image" content="https://0xr4jan.github.io/assets/card.jpg">
 <meta property="og:image:width" content="1200">
@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="/assets/style.css">
 <script src="/assets/app.js" defer></script>
 <script src="/assets/lab.js" defer></script>
+<script src="/assets/lab-visual.js" defer></script>
+<script src="/assets/lab-crypto.js" defer></script>
 <script src="/assets/backdrop.js" defer></script>
 </head>
 <body data-page="lab">
@@ -36,16 +38,80 @@
 <main id="top">
   <section>
     <h1 class="t">~/lab</h1>
+    <div class="filter" role="group" aria-label="Filter">
+      <button type="button" value="all" aria-pressed="true">all</button>
+      <button type="button" value="math" aria-pressed="false">math</button>
+      <button type="button" value="code" aria-pressed="false">algorithms</button>
+      <button type="button" value="crypto" aria-pressed="false">crypto</button>
+      <button type="button" value="web3" aria-pressed="false">web3</button>
+    </div>
     <div class="lab">
-      <article class="win">
+      <article class="win" data-kind="math">
         <div class="cap"><h2>torus.js</h2><span>drag to rotate</span></div>
         <div class="in"><canvas id="torus" role="img" aria-label="Rotating 3D torus made of text"></canvas></div>
       </article>
-      <article class="win">
+      <article class="win" data-kind="math">
         <div class="cap"><h2>mandelbrot.js</h2><span>z = z&sup2; + c</span></div>
         <div class="in"><canvas id="fractal" role="img" aria-label="Zoom into the Mandelbrot set made of text"></canvas></div>
       </article>
-      <article class="win">
+      <article class="win" data-kind="math">
+        <div class="cap"><h2>tesseract.js</h2><span>4D cube, drag to turn</span></div>
+        <div class="in"><canvas id="tesseract" role="img" aria-label="Rotating four-dimensional cube made of text"></canvas></div>
+      </article>
+      <article class="win" data-kind="math">
+        <div class="cap"><h2>life.js</h2><span id="lifeinfo"></span><button id="lifenew" type="button">new</button></div>
+        <div class="in"><canvas id="life" role="img" aria-label="Game of Life made of text"></canvas></div>
+      </article>
+      <article class="win" data-kind="code">
+        <div class="cap"><h2>maze.js</h2><span id="mazeinfo"></span><button id="mazenew" type="button">new</button></div>
+        <div class="in"><canvas id="maze" role="img" aria-label="Maze being built and solved, made of text"></canvas></div>
+      </article>
+      <article class="win" data-kind="code">
+        <div class="cap"><h2>neural.js</h2><span id="neuralinfo"></span><button id="neuralnew" type="button">new</button></div>
+        <div class="in"><canvas id="neural" role="img" aria-label="Neural network learning to separate two groups of points"></canvas></div>
+      </article>
+      <article class="win" data-kind="math">
+        <div class="cap"><h2>primes.js</h2><span id="primeinfo"></span></div>
+        <div class="in"><canvas id="primes" role="img" aria-label="Prime numbers marked on a number spiral"></canvas></div>
+      </article>
+      <article class="win" data-kind="crypto web3">
+        <div class="cap"><h2>avalanche.js</h2><span>SHA-256</span></div>
+        <div class="in">
+          <p>Change one letter and about half of the hash bits flip.</p>
+          <label for="ava">Text A</label>
+          <div class="row"><input id="ava" value="rajan" maxlength="80" autocomplete="off" spellcheck="false"></div>
+          <label for="avb">Text B</label>
+          <div class="row"><input id="avb" value="rajam" maxlength="80" autocomplete="off" spellcheck="false"></div>
+          <div id="avbits" aria-hidden="true"></div>
+          <pre id="avinfo" aria-live="polite"></pre>
+        </div>
+      </article>
+      <article class="win" data-kind="web3 crypto">
+        <div class="cap"><h2>merkle.js</h2><span>how a block locks its data</span></div>
+        <div class="in">
+          <p>Edit any transaction. Its branch and the root change, the rest stays.</p>
+          <div id="txs">
+            <input value="A pays B 5" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Transaction 1">
+            <input value="B pays C 2" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Transaction 2">
+            <input value="C pays D 1" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Transaction 3">
+            <input value="D pays A 3" maxlength="40" autocomplete="off" spellcheck="false" aria-label="Transaction 4">
+          </div>
+          <pre id="tree"></pre>
+        </div>
+      </article>
+      <article class="win" data-kind="crypto math">
+        <div class="cap"><h2>rsa.js</h2><span>small primes, not secure</span></div>
+        <div class="in">
+          <p>Pick two primes and lock a message. Real keys use primes with 300+ digits.</p>
+          <div class="pair">
+            <div><label for="rsap">p</label><div class="row"><input id="rsap" value="47" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+            <div><label for="rsaq">q</label><div class="row"><input id="rsaq" value="71" inputmode="numeric" maxlength="4" autocomplete="off"></div></div>
+            <div><label for="rsam">Message</label><div class="row"><input id="rsam" value="rajan" maxlength="16" autocomplete="off" spellcheck="false"></div></div>
+          </div>
+          <pre id="rsaout" aria-live="polite"></pre>
+        </div>
+      </article>
+      <article class="win" data-kind="web3 crypto">
         <div class="cap"><h2>miner.js</h2><span>SHA-256</span></div>
         <div class="in">
           <p>Finds a nonce where SHA-256(data + nonce) starts with <code>000</code>.</p>
@@ -55,7 +121,7 @@
 hash   -</pre>
         </div>
       </article>
-      <article class="win">
+      <article class="win" data-kind="crypto">
         <div class="cap"><h2>caesar.js</h2><span>letter frequency</span></div>
         <div class="in">
           <p>Finds the shift of a Caesar cipher without the key.</p>

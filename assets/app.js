@@ -4,6 +4,7 @@ const GITHUB = "https://github.com/0xr4jan";
 
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
+const setText = (id, text) => ($(id).textContent = text);
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const DATA = (window.ASCII_DATA ||= {});
 const B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
