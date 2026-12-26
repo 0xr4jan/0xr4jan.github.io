@@ -452,6 +452,66 @@ code {
   min-height: 4.7em;
   color: var(--dim);
 }
+.log {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+}
+.log nav {
+  gap: 0;
+  margin: 0;
+  position: sticky;
+  top: 84px;
+}
+#index {
+  list-style: none;
+  padding: 6px 0;
+}
+#index a {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  padding: 7px 14px;
+}
+#index b {
+  color: #ffd479;
+  font-weight: 400;
+}
+#index a:hover {
+  background: color-mix(in srgb, var(--hot) 10%, transparent);
+}
+#posts {
+  display: grid;
+  gap: clamp(16px, 2vw, 28px);
+}
+#posts article {
+  scroll-margin-top: 84px;
+}
+#posts article:target {
+  border-color: var(--hot);
+}
+#posts .in {
+  padding: clamp(14px, 2vw, 24px);
+}
+#posts p {
+  margin-top: 12px;
+  max-width: 68ch;
+}
+#posts pre {
+  font: inherit;
+  font-size: 14px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  color: var(--hot);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.tags {
+  margin-top: 14px;
+  color: var(--dim);
+  font-size: 14px;
+}
 #shell {
   background: color-mix(in srgb, var(--panel) 64%, transparent);
 }
@@ -507,7 +567,7 @@ label {
 }
 main > .dir {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding-block: 0 40px;
   gap: clamp(10px, 1.4vw, 20px);
 }
@@ -676,7 +736,14 @@ footer a {
   .feed {
     order: -1;
   }
+  .log nav {
+    position: static;
+  }
+  .dir a:last-child {
+    grid-column: 1/-1;
+  }
   .lab,
+  .log,
   .ide {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -705,7 +772,7 @@ footer a {
     gap: 4px 14px;
     justify-content: space-between;
   }
-  nav {
+  .bar nav {
     order: 3;
     width: 100%;
     margin: 0;

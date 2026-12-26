@@ -28,7 +28,7 @@ const CMDS = {
   help: () =>
     "whoami            who is this\nls, cat <file>    look around\nctf               the challenge\nflag <answer>     submit a flag\nhash <text>       SHA-256\nb64d <text>       decode base64\nrot <n> <text>    rotate letters\nfactor <n>        split a number into primes\nmode <set>        " +
     Object.keys(SETS).join(", ") +
-    "\nopen <page>       home, lab, path, places\nmatrix, glitch, sudo su, exit, clear",
+    "\nopen <page>       home, lab, path, log, places\nmatrix, glitch, sudo su, exit, clear",
   whoami: () => FILES["about.txt"],
   ls: () => Object.keys(FILES).join("   "),
   cat: a => (a ? (Object.hasOwn(FILES, a) ? FILES[a] : `cat: ${a}: no such file`) : "usage: cat <file>"),
@@ -75,8 +75,8 @@ const CMDS = {
     return `portrait set to ${a}, see the home page`;
   },
   open(a) {
-    const p = { home: "/", lab: "/lab/", path: "/path/", places: "/places/" };
-    if (!Object.hasOwn(p, a)) return "usage: open home | lab | path | places";
+    const p = { home: "/", lab: "/lab/", path: "/path/", log: "/log/", places: "/places/" };
+    if (!Object.hasOwn(p, a)) return "usage: open home | lab | path | log | places";
     location.href = p[a];
     return "opening " + a;
   },

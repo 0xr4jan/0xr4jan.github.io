@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050706">
+<meta name="description" content="Short notes on what I build and learn.">
+<title>log | 0xr4jan</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="log | 0xr4jan">
+<meta property="og:description" content="Short notes on what I build and learn.">
+<meta property="og:url" content="https://0xr4jan.github.io/log/">
+<meta property="og:image" content="https://0xr4jan.github.io/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Rajan Kumar, written in text characters">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/stills.js" defer></script>
+<script src="/assets/app.js" defer></script>
+<script src="/assets/backdrop.js" defer></script>
+<script src="/assets/entries.js" defer></script>
+<script src="/assets/log.js" defer></script>
+</head>
+<body data-page="log">
+<a class="skip" href="#top">Skip to content</a>
+<canvas id="bg" aria-hidden="true"></canvas>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="id" href="/"><span data-handle>0xr4jan</span><b id="uid">$</b></a>
+  <nav aria-label="Pages"><a href="/lab/">lab</a><a href="/path/">path</a><a href="/log/" aria-current="page">log</a><a href="/places/">places</a><a href="/terminal/">terminal</a></nav>
+  <button id="root" type="button" aria-pressed="false">go root</button>
+</header>
+<main id="top">
+  <section>
+    <h1 class="t">~/log</h1>
+    <div class="log">
+      <nav class="win" aria-label="Entries">
+        <div class="cap"><span>git log --oneline</span><span id="count"></span></div>
+        <ol id="index"></ol>
+      </nav>
+      <div id="posts"></div>
+    </div>
+  </section>
+</main>
+<footer><b>~/log</b><span>Rajan Kumar</span><a data-gh href="https://github.com/0xr4jan" rel="noopener">GitHub</a><span id="clock"></span></footer>
+<noscript><p class="nojs">Needs JavaScript.</p></noscript>
+</body>
+</html>

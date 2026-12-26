@@ -56,6 +56,7 @@ const pictures = {
   home: () => ({ ...still("lotus"), focus: 100, fill: true }),
   lab: () => ({ ...wave, focus: 78 }),
   path: () => ({ ...photo(1), focus: 42 }),
+  log: () => ({ ...still("gate"), focus: 40 }),
   places: () => ({ ...photo(0), focus: 60 }),
   terminal: () => ({ w: 120, h: 58, at: sampler({ clip: DATA.face.f }), focus: 58 }),
 };
